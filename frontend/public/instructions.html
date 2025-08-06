@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversational RAG Instructions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="container mx-auto p-4 max-w-4xl">
+        <h1 class="text-3xl font-bold mb-4 text-center">Conversational RAG System Instructions</h1>
+        <div class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-2xl font-semibold mb-2">Overview</h2>
+            <p class="mb-4">
+                This project implements a conversational Retrieval-Augmented Generation (RAG) system using LangChain, OpenAI, and FastAPI, with a simple HTML/JavaScript frontend. It allows users to ask questions about a PDF document, maintaining conversation context.
+            </p>
+
+            <h2 class="text-2xl font-semibold mb-2">Setup Instructions</h2>
+            <ol class="list-decimal pl-6 mb-4">
+                <li><strong>Clone the Repository</strong>: Clone or set up the project in the <code>conversational-RAG</code> directory.</li>
+                <li><strong>Create Virtual Environment</strong>:
+                    <pre class="bg-gray-200 p-2 rounded"><code>
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+                    </code></pre>
+                </li>
+                <li><strong>Install Dependencies</strong>:
+                    <pre class="bg-gray-200 p-2 rounded"><code>
+pip install -r requirements.txt
+                    </code></pre>
+                </li>
+                <li><strong>Set Environment Variables</strong>:
+                    <p>Create a <code>.env</code> file in the <code>backend</code> directory with:</p>
+                    <pre class="bg-gray-200 p-2 rounded"><code>
+OPENAI_API_KEY=your-openai-api-key
+                    </code></pre>
+                    <p>Replace <code>your-openai-api-key</code> with your OpenAI API key.</p>
+                </li>
+                <li><strong>Prepare PDF</strong>:
+                    <p>Place your PDF file (e.g., <code>sample.pdf</code>) in the <code>backend</code> directory and update the <code>pdf_path</code> in <code>backend/src/rag_server.py</code> to point to it.</p>
+                </li>
+                <li><strong>Run the Backend</strong>:
+                    <pre class="bg-gray-200 p-2 rounded"><code>
+cd backend
+python src/rag_server.py
+                    </code></pre>
+                    <p>The server will run on <code>http://localhost:8000</code>.</p>
+                </li>
+                <li><strong>Serve the Frontend</strong>:
+                    <p>Option 1: Open <code>frontend/public/index.html</code> directly in a browser (note: may require CORS configuration).</p>
+                    <p>Option 2: Use a simple HTTP server:</p>
+                    <pre class="bg-gray-200 p-2 rounded"><code>
+cd frontend/public
+python -m http.server 8080
+                    </code></pre>
+                    <p>Access the UI at <code>http://localhost:8080</code>.</p>
+                </li>
+            </ol>
+
+            <h2 class="text-2xl font-semibold mb-2">Usage</h2>
+            <ul class="list-disc pl-6 mb-4">
+                <li>Open the UI (<code>index.html</code>) in a browser.</li>
+                <li>Enter a question about the PDF in the input field and press Enter or click Send.</li>
+                <li>View the conversation history in the chat window, with user questions (blue, right) and assistant responses (gray, left).</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mb-2">Improvement Suggestions</h2>
+            <ul class="list-disc pl-6 mb-4">
+                <li><strong>Advanced Retrieval</strong>: Experiment with different <code>search_type</code> (e.g., <code>"mmr"</code>) or increase <code>k</code> in <code>rag_server.py</code> for better context retrieval.</li>
+                <li><strong>UI Enhancements</strong>: Add loading indicators, clear chat history button, or file upload for PDFs using JavaScript.</li>
+                <li><strong>Backend Optimization</strong>: Implement caching for embeddings or use a more scalable vector store (e.g., Pinecone).</li>
+                <li><strong>Security</strong>: Add authentication to the FastAPI endpoint and enable CORS for production deployment.</li>
+                <li><strong>Multi-PDF Support</strong>: Modify <code>rag_server.py</code> to handle multiple PDFs or dynamic PDF uploads via an API endpoint.</li>
+                <li><strong>Error Feedback</strong>: Enhance the UI to display specific error messages from the backend (e.g., invalid PDF).</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mb-2">Troubleshooting</h2>
+            <ul class="list-disc pl-6 mb-4">
+                <li><strong>API Connection Issues</strong>: Ensure the backend is running and the frontend fetch URL matches the server address (<code>http://localhost:8000/query</code>).</li>
+                <li><strong>CORS Errors</strong>: Add CORS middleware to <code>rag_server.py</code> if running frontend and backend on different ports:
+                    <pre class="bg-gray-200 p-2 rounded"><code>
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+                    </code></pre>
+                </li>
+                <li><strong>PDF Errors</strong>: Verify the PDF path in <code>rag_server.py</code> and ensure the file is readable.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
