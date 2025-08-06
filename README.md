@@ -1,3 +1,4 @@
+
 # Conversational RAG System
 
 A conversational Retrieval-Augmented Generation (RAG) system for querying PDF documents using LangChain, OpenAI, and FastAPI, with a simple HTML/JavaScript frontend.
